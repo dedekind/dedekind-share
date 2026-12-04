@@ -922,7 +922,10 @@ The seamcall writes the following fields back:
 
 - `PENDING` (bit 2): 1 if the page is still pending, which means the TD has not accepted it yet. The
   seamcall exports only the metadata of such a page and sets `INVALID` (bit 63) in its HPA list
-  entry.
+  entry. The `OPERATION` value depends on the SEPT entry state of the page:
+  - `PENDING`: `MIGRATE`, because the page was never exported.
+  - `PENDING_EXPORTED_MODIFIED`: `REMIGRATE`, because the attributes changed after the export.
+  - `PENDING_EXPORTED_BLOCKED`: `CANCEL`, see [Cancellation](#cancellation).
 - `OPERATION` (bits 53:52): The operation that the TDX module performed. The module chooses it based
   on the SEPT entry state of the page, so it can differ from the requested `EXPORT`. The values are:
   - `NOP`: The seamcall did not export the page. `STATUS` tells the reason.

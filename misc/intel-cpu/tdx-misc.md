@@ -569,19 +569,22 @@ into the `HOST_RECOVERABILITY_HINT` flag (bit 60) of the TD `RAX`:
 - 0: The VMM corrected the condition, so the TD may retry the tdcall.
 - 1: The error is probably not recoverable.
 
-When the flag is set, the TD reads `TDX_OPERAND_BUSY` with bit 60 set, which tells it that the error
-is probably not recoverable.
+Setting that flag turns the `TDX_OPERAND_BUSY` base value (`0x8000020000000000`) into
+`TDX_OPERAND_BUSY_HOST_RECOVERABILITY_HINT` (`0x9000020000000000`).
 
 ### Status Codes Summary
 
-Here are the status codes involved in host priority handling.
+The TDX ABI defines `TDX_OPERAND_BUSY_HOST_PRIORITY` for the host priority busy case, but in the
+current TDX module implementation neither side observes it. The module uses it internally to drive
+the timeout, and converts it to `TDX_OPERAND_BUSY` before returning to the TD, for compatibility
+with older TDs. The remaining codes are:
 
 On the TD side:
 
 - `TDX_OPERAND_BUSY` (`0x8000020000000000`): The lock was busy, either because another flow holds it
   or because `HOST_PRIORITY` is set. The status does not distinguish the two.
-- `TDX_OPERAND_BUSY` with the `HOST_RECOVERABILITY_HINT` flag (bit 60) set: The VMM told the TD that
-  the error is probably not recoverable, see above.
+- `TDX_OPERAND_BUSY_HOST_RECOVERABILITY_HINT` (`0x9000020000000000`): The `TDX_OPERAND_BUSY` base
+  value with the `HOST_RECOVERABILITY_HINT` flag set.
 
 On the VMM side:
 

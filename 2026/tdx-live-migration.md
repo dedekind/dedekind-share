@@ -1272,7 +1272,8 @@ entries. The TDX module provides two mechanisms for this:
   provides the list of GPAs to restore. It suits a VMM that knows the GPAs of all exported pages.
 - [EXPORT_RESTORE](../misc/intel-cpu/tdx-migration-seamcalls.md#export_restore): An operation of the
   `TDH.MEM.SCAN.RANGE` seamcall. The VMM provides a GPA range, and the seamcall finds the exported
-  pages within the range and restores them. It suits a VMM that does not track exported pages.
+  pages within the range and restores the corresponding SEPT entries. It suits a VMM that does not
+  track exported pages.
 
 The restore cleans up the SEPT entry states. During migration, the TDX module uses special
 [export states](../misc/intel-cpu/tdx-misc.md#sept-export-states), such as `EXPORTED`, to track
